@@ -7,3 +7,4 @@ opencv-python
 scikit-learn
 jupyter
 ultralytics
+streamlit

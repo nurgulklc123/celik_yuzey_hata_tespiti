@@ -32,8 +32,10 @@ class GradCAM:
 
     def _save_activation(self, module, inputs, output):
         self.activations = output
-        # Geri yayılımda bu çıktının gradyanını da yakala
-        output.register_hook(self._save_gradient)
+        # Geri yayılımda bu çıktının gradyanını da yakala.
+        # Model torch.no_grad() içinde çalışıyorsa gradyan hesaplanmaz; o zaman kanca takılamaz.
+        if output.requires_grad:
+            output.register_hook(self._save_gradient)
 
     def _save_gradient(self, grad):
         self.gradients = grad
